@@ -1,9 +1,9 @@
 # EU Freight Rate Risk Monitor - Pricing Edition
 
-This is the pricing edition of my EU Freight Rate Risk Monitor: the same analysis,
+This is the pricing audience edition of my EU Freight Rate Risk Monitor: the same analysis,
 presented for pricing, tender and bid decisions. Canonical study repo:
 [freight-rate-risk-monitor](https://github.com/khareparag/freight-rate-risk-monitor)
-(analysis synced July 2026). Category-manager edition:
+(analysis synced 28 December 2026, issues and contributions go there). Category-manager edition:
 [freight-tender-timing](https://github.com/khareparag/freight-tender-timing).
 Streaming extension: [freight-rate-stream](https://github.com/khareparag/freight-rate-stream).
 
@@ -23,7 +23,8 @@ Air climbs about 3.2% into a hard Q2 peak. Across 85 backtested market-years,
 trough-season locks (Q4 to Q1) beat peak-season locks in 75% of years, average edge
 1.8% - Germany 8 of 9. That edge is yours to spend either way: price sharper at the
 trough to take the award, or hold margin at the peak with the index behind you. Out of
-sample, the Q2 climb repeated in 10 of 12 market-years in 2024 and 2025.
+sample, the Q2 climb repeated in 10 of 12 market-years in 2024 and 2025, and in 5 of 6
+markets in 2026.
 
 ## Repricing on signal, not on schedule
 Since July 2026 the bands run live. A streaming extension of the study scores every rate
@@ -51,11 +52,15 @@ Full write-up for pricing teams: https://rfq.ch/projects/pricing-volatility/
 
 ## Reproduce it
 ```
-pip install pandas scipy matplotlib
+pip install -r requirements.txt
 python code/analysis_fr.py        # six-state pipeline, writes results_6.json
 python code/analysis_upgrades.py  # backtest, robustness, out-of-sample
+python code/check_results.py      # headline figures and committed results still hold
 ```
-results/ holds the machine-readable outputs every number above is checked against.
+The inputs are stored in data/. The notebook in code/ is the original executed version, kept as
+a record. The Power BI file, report and presentation were not rebuilt in the December 2026 sync.
+results/ holds the machine-readable outputs. Code and documentation are MIT, the data keeps the
+Eurostat and INSEE terms: [data/DATA_SOURCES.md](data/DATA_SOURCES.md).
 
 ## Author
 Parag Khare. Twelve-plus years of pricing and tendering on the seller side, plus
